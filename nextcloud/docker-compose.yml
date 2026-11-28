@@ -1,0 +1,17 @@
+services:
+  nextcloud:
+    image: lscr.io/linuxserver/nextcloud:latest
+    container_name: nextcloud
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Argentina/Buenos_Aires
+    ports:
+      - "8444:443"
+    volumes:
+      - nextcloud_config:/config
+      - nextcloud_data:/data
+volumes:
+  nextcloud_config:
+  nextcloud_data:
